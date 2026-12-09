@@ -1,0 +1,36 @@
+{
+  "name": "yiyu-workbench",
+  "private": true,
+  "version": "0.3.1",
+  "type": "module",
+  "description": "Personal Workbench",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1 --port 5173",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview --host 127.0.0.1 --port 4173",
+    "typecheck": "tsc --noEmit",
+    "desktop": "npm --prefix electron run start",
+    "desktop:install": "npm --prefix electron install",
+    "desktop:dev": "npm run build && npm --prefix electron run start",
+    "desktop:run": "npm run desktop:dev",
+    "desktop:pack": "npm run build && npm --prefix electron run pack",
+    "desktop:dist": "npm run build && npm --prefix electron run dist",
+    "desktop:portable": "npm run build && npm --prefix electron run dist:portable",
+    "desktop:build": "npm run desktop:dist"
+  },
+  "dependencies": {
+    "lucide-react": "^0.468.0",
+    "qrcode": "^1.5.4",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-router-dom": "^6.28.1"
+  },
+  "devDependencies": {
+    "@types/qrcode": "^1.5.6",
+    "@types/react": "^18.3.18",
+    "@types/react-dom": "^18.3.5",
+    "@vitejs/plugin-react": "^4.3.4",
+    "typescript": "~5.7.2",
+    "vite": "^6.0.7"
+  }
+}

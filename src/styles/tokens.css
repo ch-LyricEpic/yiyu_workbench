@@ -1,0 +1,179 @@
+@font-face {
+  font-family: 'Montserrat';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('../assets/fonts/montserrat-regular.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Montserrat';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url('../assets/fonts/montserrat-medium.woff2') format('woff2');
+}
+
+:root {
+  --font-sans:
+    -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB',
+    'Microsoft YaHei', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  --font-brand: 'Montserrat', var(--font-sans);
+  --font-mono:
+    'SF Mono', 'JetBrains Mono', 'Fira Code', Consolas, 'Liberation Mono', Menlo, Courier,
+    'PingFang SC', 'Microsoft YaHei';
+
+  --bg-base: #ffffff;
+  --bg-sidebar: #f9fafb;
+  --bg-subtle: #f5f6f7;
+  --bg-muted: #f1f3f5;
+  --bg-card: #ffffff;
+  --bg-elevated: #ffffff;
+  --bg-inset: #fafafa;
+  --bg-hover: rgba(38, 49, 72, 0.06);
+  --bg-active: rgba(38, 49, 72, 0.09);
+  --bg-overlay: rgba(15, 17, 21, 0.32);
+
+  --label-primary: #0f1115;
+  --label-secondary: #4b5057;
+  --label-tertiary: #5f656d;
+  --label-caption: #6f7680;
+  --label-inverse: #ffffff;
+
+  --border-l1: rgba(0, 0, 0, 0.05);
+  --border-l2: rgba(0, 0, 0, 0.09);
+  --border-l3: rgba(0, 0, 0, 0.13);
+  --border-l4: rgba(0, 0, 0, 0.18);
+
+  --accent: #4176e6;
+  --accent-hover: #5686fe;
+  --accent-soft: #edf3fe;
+  --accent-soft-strong: #dce8fd;
+  --success: #22a85a;
+  --success-soft: #e6faed;
+  --warning: #dd8629;
+  --warning-soft: #fef5e7;
+  --danger: #d92d20;
+  --danger-soft: #fef2f2;
+  --video: #e5484d;
+  --bilibili: #fb7299;
+
+  --focus-ring: 0 0 0 3px rgba(65, 118, 230, 0.18);
+  --shadow-1: 0 1px 2px rgba(15, 17, 21, 0.03);
+  --shadow-2: 0 2px 6px rgba(15, 17, 21, 0.04), 0 1px 2px rgba(15, 17, 21, 0.03);
+  --shadow-3: 0 12px 32px rgba(15, 17, 21, 0.08), 0 2px 8px rgba(15, 17, 21, 0.04);
+  --shadow-panel: 0 0 0 0.5px rgba(0, 0, 0, 0.1), 0 4px 16px rgba(15, 17, 21, 0.07),
+    0 0 32px rgba(15, 17, 21, 0.04);
+
+  --radius-xs: 4px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 20px;
+  --radius-panel: 24px;
+
+  --ease: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --duration-fast: 120ms;
+  --duration: 180ms;
+  --duration-slow: 320ms;
+
+  --sidebar-width: 244px;
+  --topbar-height: 56px;
+  --content-max: 1180px;
+  --page-pad-x: 40px;
+  --page-pad-y: 30px;
+}
+
+[data-theme='dark'] {
+  --bg-base: #151517;
+  --bg-sidebar: #1b1b1c;
+  --bg-subtle: #232324;
+  --bg-muted: #2c2c2e;
+  --bg-card: #1b1b1c;
+  --bg-elevated: #232324;
+  --bg-inset: #1e1e20;
+  --bg-hover: rgba(255, 255, 255, 0.08);
+  --bg-active: rgba(255, 255, 255, 0.13);
+  --bg-overlay: rgba(0, 0, 0, 0.58);
+
+  --label-primary: #f9fafb;
+  --label-secondary: #d9dde1;
+  --label-tertiary: #c3c8ce;
+  --label-caption: #a8aeb6;
+  --label-inverse: #0f1115;
+
+  --border-l1: rgba(255, 255, 255, 0.06);
+  --border-l2: rgba(255, 255, 255, 0.12);
+  --border-l3: rgba(255, 255, 255, 0.16);
+  --border-l4: rgba(255, 255, 255, 0.22);
+
+  --accent: #7aaaff;
+  --accent-hover: #9fc0ff;
+  --accent-soft: #1d2a42;
+  --accent-soft-strong: #243556;
+  --success: #4ed17e;
+  --success-soft: #173425;
+  --warning: #f7ad31;
+  --warning-soft: #3a2c15;
+  --danger: #f25a5a;
+  --danger-soft: #3a1e1e;
+  --video: #f25a5a;
+  --bilibili: #fb7299;
+
+  --focus-ring: 0 0 0 3px rgba(122, 170, 255, 0.2);
+  --shadow-1: 0 1px 2px rgba(0, 0, 0, 0.2);
+  --shadow-2: 0 2px 8px rgba(0, 0, 0, 0.24);
+  --shadow-3: 0 16px 44px rgba(0, 0, 0, 0.42), 0 2px 8px rgba(0, 0, 0, 0.24);
+  --shadow-panel: 0 0 0 0.5px rgba(255, 255, 255, 0.14), 0 8px 24px rgba(0, 0, 0, 0.4),
+    0 0 40px rgba(0, 0, 0, 0.2);
+}
+
+[data-tone='blue'] {
+  --tone: #4176e6;
+}
+
+[data-tone='violet'] {
+  --tone: #7c5ce6;
+}
+
+[data-tone='teal'] {
+  --tone: #0f9f8f;
+}
+
+[data-tone='amber'] {
+  --tone: #d98b1f;
+}
+
+[data-tone='rose'] {
+  --tone: #e5487a;
+}
+
+[data-tone='green'] {
+  --tone: #2f9e5f;
+}
+
+[data-tone='neutral'] {
+  --tone: #6b7280;
+}
+
+[data-tone] {
+  --tone-soft: color-mix(in srgb, var(--tone) 9%, var(--bg-card));
+  --tone-border: color-mix(in srgb, var(--tone) 18%, transparent);
+  --tone-ink: color-mix(in srgb, var(--tone) 78%, var(--label-primary));
+}
+
+@media (max-width: 900px) {
+  :root {
+    --page-pad-x: 24px;
+    --page-pad-y: 24px;
+  }
+}
+
+@media (max-width: 600px) {
+  :root {
+    --page-pad-x: 18px;
+    --page-pad-y: 20px;
+    --topbar-height: 52px;
+  }
+}

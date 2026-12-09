@@ -1,0 +1,76 @@
+{
+  "name": "yiyu-desktop",
+  "version": "0.3.1",
+  "private": true,
+  "description": "Personal Workbench",
+  "author": "一隅",
+  "main": "main.cjs",
+  "scripts": {
+    "start": "electron .",
+    "pack": "electron-builder --dir",
+    "dist": "electron-builder --win",
+    "dist:portable": "electron-builder --win portable"
+  },
+  "devDependencies": {
+    "electron": "^33.3.1",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "com.yiyu.workbench",
+    "productName": "一隅",
+    "copyright": "Copyright © 2026 一隅",
+    "directories": {
+      "output": "../release",
+      "buildResources": "../build"
+    },
+    "files": [
+      "!node_modules/**",
+      "main.cjs",
+      "preload.cjs",
+      "lan-upload-service.cjs",
+      "lan-upload.html",
+      "package.json"
+    ],
+    "extraResources": [
+      {
+        "from": "../dist",
+        "to": "dist"
+      }
+    ],
+    "asar": true,
+    "compression": "normal",
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "../build/icon.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "一隅",
+      "deleteAppDataOnUninstall": false,
+      "installerLanguages": [
+        "zh_CN"
+      ],
+      "artifactName": "yiyu-${version}-setup-${arch}.${ext}"
+    },
+    "portable": {
+      "artifactName": "yiyu-${version}-portable-${arch}.${ext}"
+    }
+  }
+}

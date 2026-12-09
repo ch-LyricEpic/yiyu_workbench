@@ -1,0 +1,21 @@
+* text=auto eol=lf
+
+# Images and packaged assets
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.webp binary
+*.gif binary
+*.ico binary
+
+# Fonts
+*.woff binary
+*.woff2 binary
+*.ttf binary
+
+# Archives and executables
+*.zip binary
+*.7z binary
+*.exe binary
+*.dll binary
+*.msi binary

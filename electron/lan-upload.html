@@ -1,0 +1,705 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#f3f0e9">
+  <title>局域网投递 · 一隅</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #f3f0e9;
+      --card: #fffdf9;
+      --ink: #181613;
+      --muted: #6d675e;
+      --line: rgba(28, 24, 17, 0.11);
+      --line-strong: rgba(28, 24, 17, 0.2);
+      --accent: #2e5fd6;
+      --accent-soft: #edf2ff;
+      --success: #24784d;
+      --success-soft: #e8f6ed;
+      --danger: #b23c33;
+      --danger-soft: #fff0ee;
+      --shadow: 0 18px 55px rgba(48, 38, 24, 0.08);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB",
+        "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100svh;
+      margin: 0;
+      padding:
+        max(22px, env(safe-area-inset-top))
+        max(16px, env(safe-area-inset-right))
+        max(22px, env(safe-area-inset-bottom))
+        max(16px, env(safe-area-inset-left));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 12% 8%, rgba(255, 255, 255, 0.65), transparent 32%),
+        radial-gradient(circle at 92% 92%, rgba(210, 197, 172, 0.34), transparent 38%),
+        var(--bg);
+    }
+
+    .shell {
+      width: min(560px, 100%);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      margin: 0 4px 16px;
+    }
+
+    .mark {
+      display: grid;
+      flex: none;
+      place-items: center;
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      background: var(--ink);
+      color: var(--card);
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      box-shadow: 0 8px 22px rgba(24, 22, 19, 0.18);
+    }
+
+    .brand-copy {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      min-width: 0;
+    }
+
+    .brand-copy strong {
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+    }
+
+    .brand-copy span {
+      color: var(--muted);
+      font-size: 11px;
+    }
+
+    .card {
+      padding: clamp(22px, 5vw, 34px);
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      background: var(--card);
+      box-shadow: var(--shadow);
+    }
+
+    .eyebrow {
+      color: var(--accent);
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 9px 0 8px;
+      font-size: clamp(25px, 6vw, 32px);
+      font-weight: 600;
+      letter-spacing: -0.035em;
+      line-height: 1.18;
+    }
+
+    .lead {
+      margin: 0 0 22px;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.7;
+    }
+
+    .drop {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 178px;
+      padding: 22px;
+      border: 1.5px dashed var(--line-strong);
+      border-radius: 18px;
+      background: var(--bg);
+      text-align: center;
+      cursor: pointer;
+      transition:
+        border-color 160ms ease,
+        background 160ms ease,
+        transform 160ms ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .drop:hover,
+    .drop.is-dragging {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .drop.is-dragging {
+      transform: scale(1.01);
+    }
+
+    .drop-icon {
+      display: grid;
+      place-items: center;
+      width: 42px;
+      height: 42px;
+      margin-bottom: 12px;
+      border-radius: 13px;
+      background: var(--card);
+      color: var(--accent);
+      font-size: 24px;
+      font-weight: 400;
+      line-height: 1;
+      box-shadow: 0 5px 16px rgba(46, 95, 214, 0.12);
+    }
+
+    .drop-title {
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .drop-sub {
+      margin-top: 5px;
+      color: var(--muted);
+      font-size: 11px;
+    }
+
+    .drop-limit {
+      margin-top: 12px;
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: var(--card);
+      color: var(--muted);
+      font-size: 9px;
+    }
+
+    .file-card {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 12px;
+      padding: 10px 11px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: var(--bg);
+    }
+
+    .file-card[hidden] {
+      display: none;
+    }
+
+    .file-mark {
+      display: grid;
+      flex: none;
+      place-items: center;
+      width: 32px;
+      height: 32px;
+      border-radius: 9px;
+      background: var(--card);
+      color: var(--accent);
+      font-size: 8px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+    }
+
+    .file-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .file-name {
+      overflow: hidden;
+      font-size: 12px;
+      font-weight: 600;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .file-size {
+      color: var(--muted);
+      font-size: 10px;
+    }
+
+    .icon-button {
+      flex: none;
+      width: 30px;
+      height: 30px;
+      padding: 0;
+      border: 0;
+      border-radius: 8px;
+      background: transparent;
+      color: var(--muted);
+      font-size: 18px;
+      line-height: 1;
+      cursor: pointer;
+    }
+
+    .icon-button:hover {
+      background: var(--line);
+      color: var(--ink);
+    }
+
+    .primary,
+    .ghost {
+      width: 100%;
+      height: 44px;
+      margin-top: 12px;
+      border-radius: 12px;
+      font: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition:
+        background 160ms ease,
+        color 160ms ease,
+        border-color 160ms ease,
+        opacity 160ms ease;
+    }
+
+    .primary {
+      border: 1px solid var(--ink);
+      background: var(--ink);
+      color: var(--card);
+    }
+
+    .primary:hover:not(:disabled) {
+      opacity: 0.88;
+    }
+
+    .primary:disabled {
+      cursor: not-allowed;
+      opacity: 0.3;
+    }
+
+    .ghost {
+      margin-top: 8px;
+      border: 1px solid var(--line);
+      background: transparent;
+      color: var(--muted);
+    }
+
+    .ghost:hover {
+      background: var(--bg);
+      color: var(--ink);
+    }
+
+    .ghost[hidden] {
+      display: none;
+    }
+
+    .progress-card {
+      margin-top: 14px;
+      padding: 12px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: var(--bg);
+    }
+
+    .progress-card[hidden] {
+      display: none;
+    }
+
+    .progress-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 11px;
+    }
+
+    .progress-head span {
+      overflow: hidden;
+      color: var(--muted);
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .progress-head strong {
+      flex: none;
+      font-size: 11px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .progress-track {
+      height: 6px;
+      margin-top: 9px;
+      overflow: hidden;
+      border-radius: 999px;
+      background: var(--line);
+    }
+
+    .progress-bar {
+      width: 0;
+      height: 100%;
+      border-radius: inherit;
+      background: linear-gradient(90deg, var(--accent), #6e93ff);
+      transition: width 160ms ease;
+    }
+
+    .progress-bytes {
+      margin-top: 7px;
+      color: var(--muted);
+      font-size: 9px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .status {
+      margin-top: 12px;
+      font-size: 11px;
+      line-height: 1.6;
+    }
+
+    .status[hidden] {
+      display: none;
+    }
+
+    .status[data-tone="info"] {
+      color: var(--muted);
+    }
+
+    .status[data-tone="success"] {
+      color: var(--success);
+    }
+
+    .status[data-tone="error"] {
+      color: var(--danger);
+    }
+
+    .footer {
+      margin: 14px 4px 0;
+      color: var(--muted);
+      font-size: 9.5px;
+      line-height: 1.7;
+      text-align: center;
+    }
+
+    @media (max-width: 480px) {
+      body {
+        padding-top: max(16px, env(safe-area-inset-top));
+        padding-bottom: max(16px, env(safe-area-inset-bottom));
+      }
+
+      .card {
+        border-radius: 20px;
+      }
+
+      .brand {
+        margin-bottom: 12px;
+      }
+
+      .drop {
+        min-height: 156px;
+        padding: 18px;
+      }
+
+      .lead {
+        margin-bottom: 18px;
+      }
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #121211;
+        --card: #1c1c1a;
+        --ink: #f4f1e9;
+        --muted: #a29c91;
+        --line: rgba(255, 255, 255, 0.1);
+        --line-strong: rgba(255, 255, 255, 0.22);
+        --accent: #8aa8ff;
+        --accent-soft: #1c2540;
+        --success: #82d6a4;
+        --success-soft: #173224;
+        --danger: #ff9b91;
+        --danger-soft: #321b18;
+        --shadow: 0 22px 60px rgba(0, 0, 0, 0.42);
+      }
+
+      body {
+        background:
+          radial-gradient(circle at 12% 8%, rgba(255, 255, 255, 0.04), transparent 32%),
+          radial-gradient(circle at 92% 92%, rgba(138, 168, 255, 0.08), transparent 38%),
+          var(--bg);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      * {
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <header class="brand">
+      <span class="mark" aria-hidden="true">隅</span>
+      <span class="brand-copy">
+        <strong>一隅 · 局域网投递</strong>
+        <span>文件只会保存到这台电脑</span>
+      </span>
+    </header>
+
+    <section class="card">
+      <div class="eyebrow">Local Drop</div>
+      <h1>把文件放到电脑上</h1>
+      <p class="lead">手机和电脑连接到同一个 Wi-Fi，选择文件后开始上传。</p>
+
+      <label class="drop" id="drop" for="fileInput">
+        <input id="fileInput" type="file" hidden>
+        <span class="drop-icon" aria-hidden="true">↑</span>
+        <span class="drop-title">点击选择文件</span>
+        <span class="drop-sub">或者把文件拖到这里</span>
+        <span class="drop-limit">单个文件最大 __MAX_LABEL__</span>
+      </label>
+
+      <div class="file-card" id="fileCard" hidden>
+        <span class="file-mark" aria-hidden="true">FILE</span>
+        <span class="file-meta">
+          <span class="file-name" id="fileName"></span>
+          <span class="file-size" id="fileSize"></span>
+        </span>
+        <button class="icon-button" id="clearFile" type="button" aria-label="移除已选文件">×</button>
+      </div>
+
+      <button class="primary" id="uploadButton" type="button" disabled>开始上传</button>
+      <button class="ghost" id="cancelButton" type="button" hidden>取消上传</button>
+
+      <div class="progress-card" id="progressCard" hidden>
+        <div class="progress-head">
+          <span id="progressLabel">准备上传</span>
+          <strong id="progressPercent">0%</strong>
+        </div>
+        <div class="progress-track" aria-hidden="true">
+          <div class="progress-bar" id="progressBar"></div>
+        </div>
+        <div class="progress-bytes" id="progressBytes"></div>
+      </div>
+
+      <div class="status" id="status" role="status" aria-live="polite" hidden></div>
+    </section>
+
+    <p class="footer">同一局域网内有效 · 服务停止后链接立即失效<br>请勿把链接分享给不信任的人</p>
+  </main>
+
+  <script>
+    (() => {
+      const ACCESS_KEY = '__ACCESS_KEY__';
+      const MAX_BYTES = __MAX_BYTES__;
+      const MAX_LABEL = '__MAX_LABEL__';
+
+      const drop = document.getElementById('drop');
+      const input = document.getElementById('fileInput');
+      const fileCard = document.getElementById('fileCard');
+      const fileName = document.getElementById('fileName');
+      const fileSize = document.getElementById('fileSize');
+      const clearFile = document.getElementById('clearFile');
+      const uploadButton = document.getElementById('uploadButton');
+      const cancelButton = document.getElementById('cancelButton');
+      const progressCard = document.getElementById('progressCard');
+      const progressLabel = document.getElementById('progressLabel');
+      const progressPercent = document.getElementById('progressPercent');
+      const progressBar = document.getElementById('progressBar');
+      const progressBytes = document.getElementById('progressBytes');
+      const statusNode = document.getElementById('status');
+
+      let selectedFile = null;
+      let xhr = null;
+      let uploading = false;
+      let completed = false;
+
+      const formatBytes = (bytes) => {
+        if (!Number.isFinite(bytes) || bytes <= 0) return '0 B';
+        const units = ['B', 'KB', 'MB', 'GB', 'TB'];
+        const unit = Math.min(Math.floor(Math.log(bytes) / Math.log(1024)), units.length - 1);
+        const value = bytes / Math.pow(1024, unit);
+        return `${value >= 10 || unit === 0 ? Math.round(value) : value.toFixed(1)} ${units[unit]}`;
+      };
+
+      const setStatus = (message, tone = 'info') => {
+        statusNode.textContent = message || '';
+        statusNode.dataset.tone = tone;
+        statusNode.hidden = !message;
+      };
+
+      const setProgress = (loaded, total) => {
+        const percent = total > 0 ? Math.min(100, Math.round((loaded / total) * 100)) : 0;
+        progressCard.hidden = false;
+        progressBar.style.width = `${percent}%`;
+        progressPercent.textContent = `${percent}%`;
+        progressBytes.textContent = `${formatBytes(loaded)} / ${formatBytes(total)}`;
+      };
+
+      const resetForm = () => {
+        selectedFile = null;
+        completed = false;
+        input.value = '';
+        fileCard.hidden = true;
+        fileName.textContent = '';
+        fileSize.textContent = '';
+        uploadButton.hidden = false;
+        uploadButton.disabled = true;
+        uploadButton.textContent = '开始上传';
+        cancelButton.hidden = true;
+        progressCard.hidden = true;
+        progressBar.style.width = '0%';
+        progressPercent.textContent = '0%';
+        progressBytes.textContent = '';
+        setStatus('');
+      };
+
+      const selectFile = (file) => {
+        if (!file) return;
+        if (file.size <= 0) {
+          setStatus('不能上传空文件。', 'error');
+          return;
+        }
+        if (file.size > MAX_BYTES) {
+          setStatus(`这个文件超过 ${MAX_LABEL}，请换一个更小的文件。`, 'error');
+          input.value = '';
+          return;
+        }
+        selectedFile = file;
+        completed = false;
+        fileName.textContent = file.name;
+        fileSize.textContent = formatBytes(file.size);
+        fileCard.hidden = false;
+        uploadButton.hidden = false;
+        uploadButton.disabled = false;
+        uploadButton.textContent = '开始上传';
+        cancelButton.hidden = true;
+        progressCard.hidden = true;
+        setStatus('准备好了，点击开始上传。', 'info');
+      };
+
+      const startUpload = () => {
+        if (!selectedFile || uploading) return;
+        uploading = true;
+        completed = false;
+        setStatus('正在上传，请保持页面打开。', 'info');
+        uploadButton.disabled = true;
+        uploadButton.textContent = '上传中…';
+        cancelButton.hidden = false;
+        progressLabel.textContent = `正在上传 ${selectedFile.name}`;
+        setProgress(0, selectedFile.size);
+
+        xhr = new XMLHttpRequest();
+        xhr.open('POST', `/upload?key=${encodeURIComponent(ACCESS_KEY)}`);
+        xhr.setRequestHeader('X-File-Name', encodeURIComponent(selectedFile.name));
+        xhr.setRequestHeader('Content-Type', 'application/octet-stream');
+        xhr.upload.onprogress = (event) => {
+          if (event.lengthComputable) setProgress(event.loaded, event.total);
+        };
+        xhr.onload = () => {
+          uploading = false;
+          cancelButton.hidden = true;
+          let payload = null;
+          try {
+            payload = JSON.parse(xhr.responseText || '{}');
+          } catch {
+            payload = null;
+          }
+          if (xhr.status === 200 && payload && payload.ok) {
+            completed = true;
+            setProgress(selectedFile ? selectedFile.size : 0, selectedFile ? selectedFile.size : 1);
+            progressLabel.textContent = '上传完成';
+            setStatus(`已保存「${payload.name}」到电脑。`, 'success');
+            uploadButton.hidden = false;
+            uploadButton.disabled = false;
+            uploadButton.textContent = '再传一个';
+            selectedFile = null;
+          } else {
+            const message = (payload && payload.error) || '上传失败，请检查网络后重试。';
+            setStatus(message, 'error');
+            uploadButton.hidden = false;
+            uploadButton.disabled = !selectedFile;
+            uploadButton.textContent = '重新上传';
+            progressLabel.textContent = '上传未完成';
+          }
+        };
+        xhr.onerror = () => {
+          uploading = false;
+          cancelButton.hidden = true;
+          setStatus('网络连接中断，请确认手机和电脑仍在同一个 Wi-Fi。', 'error');
+          uploadButton.hidden = false;
+          uploadButton.disabled = !selectedFile;
+          uploadButton.textContent = '重新上传';
+          progressLabel.textContent = '上传未完成';
+        };
+        xhr.onabort = () => {
+          uploading = false;
+          cancelButton.hidden = true;
+          setStatus('上传已取消。', 'info');
+          uploadButton.hidden = false;
+          uploadButton.disabled = !selectedFile;
+          uploadButton.textContent = '重新上传';
+          progressLabel.textContent = '上传已取消';
+        };
+        xhr.send(selectedFile);
+      };
+
+      input.addEventListener('change', () => {
+        selectFile(input.files && input.files[0]);
+      });
+
+      ['dragenter', 'dragover'].forEach((type) => {
+        drop.addEventListener(type, (event) => {
+          event.preventDefault();
+          if (!uploading) drop.classList.add('is-dragging');
+        });
+      });
+
+      ['dragleave', 'drop'].forEach((type) => {
+        drop.addEventListener(type, (event) => {
+          event.preventDefault();
+          drop.classList.remove('is-dragging');
+        });
+      });
+
+      drop.addEventListener('drop', (event) => {
+        if (uploading) return;
+        const file = event.dataTransfer && event.dataTransfer.files && event.dataTransfer.files[0];
+        if (file) selectFile(file);
+      });
+
+      clearFile.addEventListener('click', () => {
+        if (uploading) return;
+        resetForm();
+      });
+
+      cancelButton.addEventListener('click', () => {
+        if (xhr && uploading) xhr.abort();
+      });
+
+      uploadButton.addEventListener('click', () => {
+        if (completed) {
+          resetForm();
+          return;
+        }
+        startUpload();
+      });
+
+      window.addEventListener('beforeunload', (event) => {
+        if (!uploading) return;
+        event.preventDefault();
+        event.returnValue = '';
+      });
+    })();
+  </script>
+</body>
+</html>

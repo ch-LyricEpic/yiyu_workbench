@@ -1,0 +1,628 @@
+.widget-meta-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+  color: var(--label-caption);
+  font-size: 10.5px;
+  line-height: 16px;
+}
+
+.widget-meta-row span:first-child {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ---------- schedule widget ---------- */
+
+.schedule-widget-list {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.schedule-widget-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  padding: 9px 7px 9px 0;
+  border-radius: var(--radius-sm);
+  transition: background var(--duration-fast) var(--ease);
+}
+
+.schedule-widget-row:hover {
+  background: var(--bg-subtle);
+}
+
+.schedule-widget-row[data-active='true'] {
+  background: var(--accent-soft);
+}
+
+.schedule-widget-time {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  align-items: flex-end;
+  width: 38px;
+  color: var(--label-secondary);
+  font-family: var(--font-brand);
+  font-size: 10.5px;
+  font-variant-numeric: tabular-nums;
+  line-height: 14px;
+}
+
+.schedule-widget-time small {
+  color: var(--label-caption);
+  font-family: var(--font-sans);
+  font-size: 9px;
+  font-weight: 400;
+}
+
+.tone-bar {
+  flex: none;
+  width: 2px;
+  height: 28px;
+  border-radius: 999px;
+  background: var(--tone);
+}
+
+.schedule-widget-info {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  gap: 2px;
+}
+
+.schedule-widget-name {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  overflow: hidden;
+  color: var(--label-primary);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 17px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.live-pill {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  height: 16px;
+  padding: 0 5px;
+  border-radius: 999px;
+  background: var(--accent-soft-strong);
+  color: var(--accent);
+  font-size: 8.5px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+}
+
+.schedule-widget-sub {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  overflow: hidden;
+  color: var(--label-caption);
+  font-size: 9.5px;
+  line-height: 14px;
+  white-space: nowrap;
+}
+
+.schedule-widget-sub span {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.widget-footer-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: auto;
+  padding-top: 10px;
+  border-top: 0.5px solid var(--border-l1);
+}
+
+.widget-quiet-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 24px;
+  padding: 0 3px;
+  border: 0;
+  border-radius: 5px;
+  background: transparent;
+  color: var(--label-caption);
+  font-size: 10px;
+  cursor: pointer;
+}
+
+.widget-quiet-button:hover {
+  color: var(--label-secondary);
+}
+
+/* ---------- todo widget ---------- */
+
+.quick-add-row {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 7px;
+  height: 32px;
+  margin-bottom: 8px;
+  padding: 0 8px;
+  border: 0.5px dashed var(--border-l3);
+  border-radius: var(--radius-sm);
+  background: var(--bg-inset);
+  color: var(--label-caption);
+  transition:
+    border-color var(--duration-fast) var(--ease),
+    background var(--duration-fast) var(--ease);
+}
+
+.quick-add-row:focus-within {
+  border-style: solid;
+  border-color: var(--accent);
+  background: var(--bg-card);
+}
+
+.quick-add-row input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  border: 0;
+  background: transparent;
+  color: var(--label-primary);
+  font-size: 11.5px;
+  outline: none;
+}
+
+.quick-add-row input::placeholder {
+  color: var(--label-caption);
+}
+
+.quick-add-row .kbd {
+  height: 17px;
+  min-width: 17px;
+  font-size: 9px;
+}
+
+.quick-add-submit {
+  flex: none;
+  height: 21px;
+  padding: 0 7px;
+  border: 0;
+  border-radius: 5px;
+  background: var(--label-primary);
+  color: var(--label-inverse);
+  font-size: 9.5px;
+  cursor: pointer;
+}
+
+.quick-add-priority-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px;
+  margin: -2px 0 8px;
+}
+
+.quick-add-priority-label {
+  color: var(--label-caption);
+  font-size: 9px;
+  letter-spacing: 0.02em;
+}
+
+.quick-priority-option {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 20px;
+  padding: 0 7px;
+  border: 0.5px solid transparent;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--label-tertiary);
+  font-size: 9.5px;
+  line-height: 1;
+  cursor: pointer;
+  transition:
+    color var(--duration-fast) var(--ease),
+    background var(--duration-fast) var(--ease),
+    border-color var(--duration-fast) var(--ease);
+}
+
+.quick-priority-option:hover {
+  background: var(--bg-subtle);
+  color: var(--label-secondary);
+}
+
+.quick-priority-option[data-active='true'] {
+  border-color: var(--border-l2);
+  background: var(--bg-subtle);
+  color: var(--label-primary);
+}
+
+.quick-priority-option[data-priority='high'][data-active='true'] {
+  border-color: color-mix(in srgb, var(--danger) 28%, transparent);
+  background: color-mix(in srgb, var(--danger) 8%, transparent);
+  color: var(--danger);
+}
+
+.quick-priority-option[data-priority='normal'][data-active='true'] {
+  border-color: color-mix(in srgb, var(--warning) 30%, transparent);
+  background: color-mix(in srgb, var(--warning) 9%, transparent);
+  color: var(--label-primary);
+}
+
+.quick-priority-option[data-priority='low'][data-active='true'] {
+  border-color: var(--border-l2);
+  background: var(--bg-subtle);
+  color: var(--label-secondary);
+}
+
+.quick-priority-option .priority-dot {
+  width: 5px;
+  height: 5px;
+}
+
+.quick-priority-option:focus-visible {
+  box-shadow: var(--focus-ring);
+}
+
+.todo-widget-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.todo-widget-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  height: 32px;
+  border-radius: 6px;
+  padding: 0 3px;
+}
+
+.todo-widget-row:hover {
+  background: var(--bg-subtle);
+}
+
+.todo-check {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 15px;
+  height: 15px;
+  border: 1px solid var(--border-l4);
+  border-radius: 50%;
+  background: transparent;
+  color: transparent;
+  cursor: pointer;
+  transition:
+    border-color var(--duration-fast) var(--ease),
+    background var(--duration-fast) var(--ease),
+    color var(--duration-fast) var(--ease);
+}
+
+.todo-check:hover {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.todo-widget-title {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  border: 0;
+  background: transparent;
+  color: var(--label-secondary);
+  font-size: 11.5px;
+  line-height: 16px;
+  text-align: left;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.todo-widget-title:hover {
+  color: var(--label-primary);
+}
+
+.todo-widget-due {
+  flex: none;
+  color: var(--label-caption);
+  font-size: 9px;
+  white-space: nowrap;
+}
+
+.todo-widget-due[data-today='true'] {
+  color: var(--accent);
+}
+
+.todo-widget-due[data-overdue='true'] {
+  color: var(--danger);
+}
+
+.priority-dot {
+  flex: none;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: transparent;
+}
+
+.priority-dot[data-priority='high'] {
+  background: var(--danger);
+}
+
+.priority-dot[data-priority='normal'] {
+  background: var(--warning);
+}
+
+.priority-dot[data-priority='low'] {
+  background: var(--border-l4);
+}
+
+.mini-progress {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--label-caption);
+  font-family: var(--font-brand);
+  font-size: 8.5px;
+  font-variant-numeric: tabular-nums;
+}
+
+.mini-progress-track {
+  display: block;
+  width: 48px;
+  height: 3px;
+  border-radius: 999px;
+  background: var(--bg-muted);
+  overflow: hidden;
+}
+
+.mini-progress-track span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--accent);
+  transition: width var(--duration-slow) var(--ease);
+}
+
+/* ---------- watch widget ---------- */
+
+.video-widget-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.video-widget-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  padding: 5px 2px;
+  border-radius: 6px;
+}
+
+.video-widget-row:hover {
+  background: var(--bg-subtle);
+}
+
+.video-platform {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 25px;
+  height: 25px;
+  border: 0;
+  border-radius: 7px;
+  background: var(--bg-muted);
+  color: var(--label-tertiary);
+  cursor: pointer;
+  transition:
+    background var(--duration-fast) var(--ease),
+    color var(--duration-fast) var(--ease);
+}
+
+.video-platform[data-platform='bilibili'] {
+  background: color-mix(in srgb, #fb7299 12%, var(--bg-card));
+  color: #d94f75;
+}
+
+.video-platform[data-platform='youtube'] {
+  background: color-mix(in srgb, #e5484d 11%, var(--bg-card));
+  color: #d13b40;
+}
+
+.video-widget-row:hover .video-platform {
+  background: var(--label-primary);
+  color: var(--label-inverse);
+}
+
+.video-widget-main {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+  gap: 2px;
+  border: 0;
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+}
+
+.video-widget-title {
+  overflow: hidden;
+  color: var(--label-secondary);
+  font-size: 11.5px;
+  line-height: 16px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.video-widget-main:hover .video-widget-title {
+  color: var(--label-primary);
+}
+
+.video-widget-meta {
+  overflow: hidden;
+  color: var(--label-caption);
+  font-size: 9px;
+  line-height: 13px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.video-done-btn {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border: 0;
+  border-radius: 5px;
+  background: transparent;
+  color: var(--label-caption);
+  cursor: pointer;
+  opacity: 0;
+  transition:
+    opacity var(--duration-fast) var(--ease),
+    background var(--duration-fast) var(--ease),
+    color var(--duration-fast) var(--ease);
+}
+
+.video-widget-row:hover .video-done-btn,
+.video-done-btn:focus-visible {
+  opacity: 1;
+}
+
+.video-done-btn:hover {
+  background: var(--success-soft);
+  color: var(--success);
+}
+
+/* ---------- countdown widget ---------- */
+
+.countdown-widget-list {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 9px;
+}
+
+.countdown-widget-card {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  padding: 10px 11px;
+  border: 0.5px solid var(--tone-border);
+  border-radius: 10px;
+  background: var(--tone-soft);
+  color: var(--label-primary);
+  text-align: left;
+  cursor: pointer;
+  transition:
+    border-color var(--duration-fast) var(--ease),
+    background var(--duration-fast) var(--ease),
+    transform var(--duration-fast) var(--ease);
+}
+
+.countdown-widget-card:hover {
+  border-color: var(--tone);
+  background: color-mix(in srgb, var(--tone) 12%, var(--bg-card));
+  transform: translateY(-1px);
+}
+
+.countdown-widget-card[data-today='true'] {
+  box-shadow: 0 0 0 1px var(--tone) inset;
+}
+
+.countdown-widget-count {
+  display: flex;
+  flex: none;
+  align-items: flex-start;
+  justify-content: center;
+  flex-direction: column;
+  min-width: 48px;
+  line-height: 1;
+}
+
+.countdown-widget-count strong {
+  color: var(--tone);
+  font-family: var(--font-brand);
+  font-size: 30px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.05em;
+  line-height: 1;
+}
+
+.countdown-widget-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.countdown-widget-title {
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+  min-width: 0;
+  color: var(--label-primary);
+  font-size: 11.5px;
+  font-weight: 600;
+  line-height: 16px;
+}
+
+.countdown-widget-title-text {
+  overflow: hidden;
+  min-width: 0;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.countdown-widget-title .countdown-past-mark {
+  flex: none;
+  margin-left: 0;
+  font-size: 9px;
+  line-height: 12px;
+  vertical-align: 0;
+}
+
+.countdown-widget-date {
+  overflow: hidden;
+  color: var(--label-tertiary);
+  font-size: 9.5px;
+  line-height: 13px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+@media (max-width: 1080px) {
+  .countdown-widget-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .countdown-widget-list {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,33 @@
+# Dependencies
+node_modules/
+electron/node_modules/
+
+# Build output
+dist/
+release/
+.npm-cache/
+
+# Local environment
+.env
+.env.*
+!.env.example
+
+# Tooling and temporary files
+.design-inspect/
+.tools/
+.chrome-*/
+*.local
+*.log
+*.tmp
+*.bak
+
+# Screenshots generated during manual testing
+shot-*.png
+crop-*.png
+
+# Editors and OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+Desktop.ini
